@@ -378,6 +378,7 @@ const server = http.createServer(async (request, response) => {
       "/snowball-player2.png": "snowball-player2.png",
       "/snowball-player3.png": "snowball-player3.png",
       "/snowball-player4.png": "snowball-player4.png",
+      "/penguin-walk-sprites.png": "penguin-walk-sprites.png",
       "/penguin-walk.gif": "penguin-walk.gif",
       "/air-target.png": "air-target.png",
     };

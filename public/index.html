@@ -288,6 +288,8 @@
     <script>
       const $ = (id) => document.getElementById(id);
       const START = { x: 0.5, y: 0.86 };
+      const PENGUIN_FRAME_COUNT = 4;
+      const PENGUIN_FRAME_DURATION = 100;
       const gameBackground = new Image();
       gameBackground.src = "/game-background.png";
       const snowballImage = new Image();
@@ -303,7 +305,7 @@
       snowballImages.Green.src = "/snowball-player3.png";
       snowballImages.Yellow.src = "/snowball-player4.png";
       const penguinWalk = new Image();
-      penguinWalk.src = "/penguin-walk.gif?v=2";
+      penguinWalk.src = "/penguin-walk-sprites.png";
       const airTargetImage = new Image();
       airTargetImage.src = "/air-target.png";
       const app = {
@@ -437,14 +439,21 @@
           if (!target.visible) continue;
           if (target.id === "penguin" && penguinWalk.complete && penguinWalk.naturalWidth) {
             const size = Math.min(width * 0.16, height * 0.2);
-            const scale = size / Math.max(penguinWalk.naturalWidth, penguinWalk.naturalHeight);
-            const targetWidth = penguinWalk.naturalWidth * scale;
-            const targetHeight = penguinWalk.naturalHeight * scale;
+            const frameWidth = penguinWalk.naturalWidth / PENGUIN_FRAME_COUNT;
+            const frameHeight = penguinWalk.naturalHeight;
+            const frame = Math.floor(performance.now() / PENGUIN_FRAME_DURATION) % PENGUIN_FRAME_COUNT;
+            const scale = size / Math.max(frameWidth, frameHeight);
+            const targetWidth = frameWidth * scale;
+            const targetHeight = frameHeight * scale;
             ctx.save();
             ctx.translate(target.x * width, target.y * height);
             if (target.direction < 0) ctx.scale(-1, 1);
             ctx.imageSmoothingEnabled = false;
-            ctx.drawImage(penguinWalk, -targetWidth / 2, -targetHeight / 2, targetWidth, targetHeight);
+            ctx.drawImage(
+              penguinWalk,
+              frame * frameWidth, 0, frameWidth, frameHeight,
+              -targetWidth / 2, -targetHeight / 2, targetWidth, targetHeight
+            );
             ctx.restore();
           } else if (target.id.startsWith("airTarget") && airTargetImage.complete && airTargetImage.naturalWidth) {
             const size = Math.min(width * 0.14, height * 0.18);
